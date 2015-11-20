@@ -1,9 +1,13 @@
 *Note: This documentation applies to the BeagleBone* Black*, not the original BeagleBone.*
 
-## Table of Contents
-* [[SD card image|#sd-card-image]]
-* [[VNC setup|#vnc-setup]]
-* [[Device Tree config|#device-tree-config]]
+---
+
+### Table of Contents
+* [[SD card image|BeagleBone-Black-Setup#sd-card-image]]
+* [[VNC setup|BeagleBone-Black-Setup#vnc-setup]]
+* [[Device Tree config|BeagleBone-Black-Setup#device-tree-config]]
+
+---
 
 ## SD card image
 
