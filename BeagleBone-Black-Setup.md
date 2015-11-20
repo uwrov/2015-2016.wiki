@@ -21,6 +21,10 @@ In order to boot from the SD card, hold down the button next to the SD card slot
 
 ## VNC setup
 
+Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. This is more of a novelty since our workflow should be set up to debug through Visual Studio / Xamarin Studio itself, and not require directly interacting with the BBB.
+
+**[This](http://inspire.logicsupply.com/p/vnc-connection.html) is a good guide for setting up VNC** on the BBB. UltraVNC Viewer has been tested and is known to work.
+
 ## Device Tree config
 
 In order to use GPIO on the BeagleBone Black, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
