@@ -1,5 +1,10 @@
 *Note: This documentation applies to the BeagleBone* Black*, not the original BeagleBone.*
 
+## Table of Contents
+* [[SD card image|#sd-card-image]]
+* [[VNC setup|#vnc-setup]]
+* [[Device Tree config|#device-tree-config]]
+
 ## SD card image
 
 The BeagleBone Black (BBB) can be booted from an external micro SD card, or the internal eMMC (4GB on current models, 2GB on older models). The default distro is Angstrom (installed on the eMMC), but we are going to use Debian instead. [This](http://beagleboard.org/latest-images) is the official page with images for SD cards. There are two different types of images; the "flasher" type is only used to flash an image onto the eMMC (the only actual difference is in a script somewhere). We will be booting off of the SD card, so don't use a flasher image.
@@ -10,7 +15,7 @@ To load an image onto a micro SD card, you will need to image the card. On Windo
 
 In order to boot from the SD card, hold down the button next to the SD card slot while powering on the BBB. (It also *seems* like you don't need to do that and it will still work, but most documentation mentions that you should hold it down.) If you are using a flasher image, the image is done flashing when all four LEDs are on solid (should take only a minute or two, more on the older revs). **The official instructions for flashing to the eMMC are [here](http://www.crashcourse.ca/wiki/index.php/BBB_software_update_process#How_to_update).**
 
-## VNC
+## VNC setup
 
 ## Device Tree config
 
