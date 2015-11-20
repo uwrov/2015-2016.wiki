@@ -1,0 +1,17 @@
+*Note: This documentation applies to the BeagleBone* Black*, not the original BeagleBone.*
+
+# SD card image
+
+The BeagleBone Black (BBB) can be booted from an external micro SD card, or the internal eMMC (4GB on current models, 2GB on older models). The default distro is Angstrom (installed on the eMMC), but we are going to use Debian instead. [This](http://beagleboard.org/latest-images) is the official page with images for SD cards. There are two different types of images; the "flasher" type is only used to flash an image onto the eMMC (the only actual difference is in a script somewhere). We will be booting off of the SD card, so don't use a flasher image.
+
+**All Debian images for the BBB are maintained [here](http://elinux.org/Beagleboard:BeagleBoneBlack_Debian#Debian_Releases).** (Note: That wiki page also lists many common differences between the Debian and Anstrom distros, which are useful for troubleshooting.) Use the latest release for BBB which is not a flasher image. Also note that Michael's BBB is an older version with 2GB of eMMC, so if you ever need to flash an image to it (which you shouldn't), don't use a 4GB (rev C) version.
+
+To load an image onto a micro SD card, you will need to image the card. On Windows this can be done with [WinDiskImager](http://sourceforge.net/projects/win32diskimager/).
+
+In order to boot from the SD card, hold down the button next to the SD card slot while powering on the BBB. (It also *seems* like you don't need to do that and it will still work, but most documentation mentions that you should hold it down.) If you are using a flasher image, the image is done flashing when all four LEDs are on solid (should take only a minute or two, more on the older revs). **The official instructions for flashing to the eMMC are [here](http://www.crashcourse.ca/wiki/index.php/BBB_software_update_process#How_to_update).**
+
+# VNC
+
+# Device Tree config
+
+In order to use GPIO on the BeagleBone Black, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
