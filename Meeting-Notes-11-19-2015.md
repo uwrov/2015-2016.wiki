@@ -1,28 +1,27 @@
 11/19/2015
-Move meetings to Paccar, or a library area
-        ***Check github and or email to know where the meets will be***
 
-Core day: Thursday
-        Business days, for meeting with teammates and other teams
-        If you come, come Thursday, but come as often as possible
+#####Move meetings to Paccar, or a library area
+- Check github and or email to know where the meets will be
 
-Homework: Expect it. Please do it.
-    Working from git is the only way to make this happen
+#####Core day: Thursday
+- Business days, for meeting with teammates and other teams
+- If you come, come Thursday, but come as often as possible
 
-Starting to take on projects individually
-    task managment
-    using Github issues
+#####Homework: Expect it. Please do it.
+- Working from git is the only way to make this happen
 
-Starting to do planning / review sessions in meetings
-    What tasks entail, who can do them, who will take on the tasks
+#####Starting to take on projects individually
+- task managment
+- using Github issues
 
-        ******GITHUB ISSUES******
-            All tasks will be created and take on via Github Issues, 
-            available from the UWROV GitHub page.
+#####Starting to do planning / review sessions in meetings
+- What tasks entail, who can do them, who will take on the tasks
 
-            Tasks split into overview headers, and numerous individual pieces
+        GITHUB ISSUES
+        All tasks will be created and take on via Github Issues, available from the UWROV GitHub page.
+        Tasks split into overview headers, and numerous individual pieces
 
-Tasks gone through, milestones/short-term goals decided
+#####Tasks gone through, milestones/short-term goals decided
 
 "Competition Apps" do not affect robot functionality whatsoever.
 
