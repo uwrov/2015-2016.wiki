@@ -1,4 +1,4 @@
-11/19/2015
+11.19.2015
 
 #####Move meetings to Paccar, or a library area
 - Check github and or email to know where the meets will be
