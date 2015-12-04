@@ -10,6 +10,7 @@ Sensors
 - They will give us a linear equation with pressure vs voltage. 
 - Needs to be calibrated correctly
 - currently has 1% error (they will give us a better estimate after they run more tests)
+- We will able to calculate the depth as a function of the pressure. We will know the density of the water in the neutral buoyancy lab, so we can find the depth easily. 
 - Pressure sensor that they are using - http://www.mouser.com/ProductDetail/Measurement-Specialties/M5141-000005-100PG/?qs=AcmJtBVhzkSt7A9OoZCrgg%3D%3D
 - DATA SHEET FOR THE SENSOR: http://www.mouser.com/ds/2/418/measurementspecialties_m5100series-710677.pdf
 - Sends the the amount of volts from approx 1 to 5 to the computer. 
