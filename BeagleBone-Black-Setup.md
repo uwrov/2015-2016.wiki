@@ -2,6 +2,7 @@
 * [[SD card image|BeagleBone-Black-Setup#sd-card-image]]
 * [[VNC setup|BeagleBone-Black-Setup#vnc-setup]]
 * [[Device Tree config|BeagleBone-Black-Setup#device-tree-config]]
+* [[Troubleshooting|BeagleBone-Black-Setup#troubleshooting]]
 
 ---
 
@@ -26,3 +27,7 @@ Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. T
 ## Device Tree config
 
 In order to use GPIO on the BeagleBone Black, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
+
+## Troubleshooting
+
+If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
