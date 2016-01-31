@@ -1,5 +1,6 @@
 ### Table of Contents
 * [[SD card image|BeagleBone-Black-Setup#sd-card-image]]
+* [[Connectivity|BeagleBone-Black-Setup#connectivity]]
 * [[VNC setup|BeagleBone-Black-Setup#vnc-setup]]
 * [[Device Tree config|BeagleBone-Black-Setup#device-tree-config]]
 * [[Troubleshooting|BeagleBone-Black-Setup#troubleshooting]]
@@ -18,6 +19,24 @@ To load an image onto a micro SD card, you will need to image the card. On Windo
 
 In order to boot from the SD card, hold down the button next to the SD card slot while powering on the BBB. (It also *seems* like you don't need to do that and it will still work, but most documentation mentions that you should hold it down.) If you are using a flasher image, the image is done flashing when all four LEDs are on solid (should take only a minute or two, more on the older revs). **The official instructions for flashing to the eMMC are [here](http://www.crashcourse.ca/wiki/index.php/BBB_software_update_process#How_to_update).**
 
+## Debian Setup
+
+Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
+
+## Connectivity
+
+*Note: The internet sharing part of this section is Windows only--I have no clue how it works on any other OS. Sorry.*
+
+When you SSH into the BBB, the default IP address is **192.168.7.2**. The default username:password is **debian:temppwd**.
+
+To share the network connection of your PC with the BBB, go to your **Network Connections > Adapter Settings**. (On Windows 8/8.1/10 this can be accessed via `Win+X, W`.) Find the adapter which does have internet access (typically a wi-fi adapter), view **Properties**, and change **Sharing** permissions to allow internet sharing. From the drop-down menu choose the USB adapter for the BBB (this shows up as an Ethernet adapter--"Linux USB Ethernet/RNDIS Gadget"). This will force a change of the static IP of your PC, so go ahead and change that back (192.168.7.1 is default).
+
+Optional step: change the network the BBB is on from 192.168.7.0 (/30) to 192.168.1.0 (/24). The latter network is the standard /24 LAN network, and it may be expected by certain routers. To do this, edit the `/etc/network/interfaces` file and change the `iface usb0 inet static` block to have the lines `address 192.168.1.2`, `netmask 255.255.255.0`, and `gateway 192.168.1.1`. After you restart the networking service (or restart the BBB), you will need to change the IP of your Virtual Ethernet Conenction to the BBB to 192.168.1.1.
+
+Before the BBB can use this connection, it must have its default gateway configured. This is done with the command `sudo route add default gateway 192.168.7.1 usb0`. (Note that the IP address of `192.168.7.1` can be swapped out if you decide to change the subnet of the BBB. I have it set to `192.168.1.1`, and my BBB's IP address is `192.168.1.1` with a /24 subnet mask.) Then, DNS needs to be set up. Open the file `/etc/resolv.conf`, and add two lines: `nameserver 8.8.8.8` and `nameserver 8.8.4.4`. These are the addresses of the Google DNS servers.
+
+After restarting your networking service or your BBB, you should be able to `ping google.com`.
+
 ## VNC setup
 
 Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. This is more of a novelty since our workflow should be set up to debug through Visual Studio / Xamarin Studio itself, and not require directly interacting with the BBB.
@@ -26,7 +45,7 @@ Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. T
 
 ## Device Tree config
 
-In order to use GPIO on the BeagleBone Black, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
+In order to use GPIO on the BBB, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
 
 ## Troubleshooting
 
