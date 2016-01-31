@@ -29,7 +29,7 @@ To share the network connection of your PC with the BBB, go to your **Network Co
 
 Optional step: change the network the BBB is on from 192.168.7.0 (/30) to 192.168.1.0 (/24). The latter network is the standard /24 LAN network, and it may be expected by certain routers. To do this, edit the `/etc/network/interfaces` file and change the `iface usb0 inet static` block to have the lines `address 192.168.1.2`, `netmask 255.255.255.0`, and `gateway 192.168.1.1`. After you restart the networking service (or restart the BBB), you will need to change the IP of your Virtual Ethernet Conenction to the BBB to 192.168.1.1.
 
-Before the BBB can use this connection, it must have its default gateway configured. This is done with the command `sudo route add default gateway 192.168.7.1 usb0`. (Note that the IP address of `192.168.7.1` can be swapped out if you decide to change the subnet of the BBB. I have it set to `192.168.1.1`, and my BBB's IP address is `192.168.1.1` with a /24 subnet mask.) Then, DNS needs to be set up. Open the file `/etc/resolv.conf`, and add two lines: `nameserver 8.8.8.8` and `nameserver 8.8.4.4`. These are the addresses of the Google DNS servers.
+Before the BBB can use this connection, it must have its default gateway configured. This is done with the command `sudo route add default gateway 192.168.7.1 usb0`. This command needs to be run every time the BBB restarts; see [Troubleshooting](BeagleBone-Black-Setup#troubleshooting) for details. (Note that the IP address of `192.168.7.1` can be swapped out if you decide to change the subnet of the BBB. I have it set to `192.168.1.1`, and my BBB's IP address is `192.168.1.1` with a /24 subnet mask.) Then, DNS needs to be set up. Open the file `/etc/resolv.conf`, and add two lines: `nameserver 8.8.8.8` and `nameserver 8.8.4.4`. These are the addresses of the Google DNS servers.
 
 After restarting your networking service or your BBB, you should be able to `ping google.com`.
 
@@ -52,6 +52,8 @@ In order to use GPIO on the BBB, there needs to be a device tree file set up on 
 ## Troubleshooting
 
 + If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
+
++ For some reason it seems like `sudo route add default gw 192.168.X.1 usb0` needs to be run every time the BBB is restarted, even thought the `/etc/network/interfaces` file has been modified.
 
 + Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
 
