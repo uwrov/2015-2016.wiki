@@ -19,10 +19,6 @@ To load an image onto a micro SD card, you will need to image the card. On Windo
 
 In order to boot from the SD card, hold down the button next to the SD card slot while powering on the BBB. (It also *seems* like you don't need to do that and it will still work, but most documentation mentions that you should hold it down.) If you are using a flasher image, the image is done flashing when all four LEDs are on solid (should take only a minute or two, more on the older revs). **The official instructions for flashing to the eMMC are [here](http://www.crashcourse.ca/wiki/index.php/BBB_software_update_process#How_to_update).**
 
-## Debian Setup
-
-Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
-
 ## Connectivity
 
 *Note: The internet sharing part of this section is Windows only--I have no clue how it works on any other OS. Sorry.*
@@ -41,7 +37,11 @@ After restarting your networking service or your BBB, you should be able to `pin
 
 Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. This is more of a novelty since our workflow should be set up to debug through Visual Studio / Xamarin Studio itself, and not require directly interacting with the BBB.
 
-**[This](http://inspire.logicsupply.com/p/vnc-connection.html) is a good guide for setting up VNC** on the BBB. UltraVNC Viewer has been tested and is known to work.
+**[This](http://inspire.logicsupply.com/p/vnc-connection.html) is a good guide for setting up VNC** on the BBB. UltraVNC Viewer has been tested and is known to work. Basically, run `sudo apt-get install x11vnc` to install the VNC server on the BBB, and each time you want to start the VNC server, run:
+
+`x11vnc -bg -o %HOME/.x11vnc.log.%VNCDISPLAY -auth /var/run/lightdm/root/:0 -forever`
+
+You may want to make this a script and run it on startup, or just place it in an easily accessible directory (i.e. `~`) and run it when needed. The default port for VNC is **5900**, and this is the port a VNC viewer should connect to. (The IP is whatever the BBB was configured to; the default is **192.168.7.2** and the recommended is **192.168.1.2**. Do note: You *will* be able to connect to the BBB on (S)FTP by default. The IP addresses are the same as those listed above, the port is **22**, and the username:password is `debian:temppwd`.
 
 ## Device Tree config
 
@@ -50,3 +50,7 @@ In order to use GPIO on the BBB, there needs to be a device tree file set up on 
 ## Troubleshooting
 
 If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
+
+Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
+
+Running `sudo apt-get update` once the internet works is probably a good idea.
