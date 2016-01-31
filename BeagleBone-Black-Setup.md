@@ -35,13 +35,15 @@ After restarting your networking service or your BBB, you should be able to `pin
 
 ## VNC setup
 
+*Note: This section was mostly taken from [this guide](http://inspire.logicsupply.com/p/vnc-connection.html).
+
 Setting up VNC on the BBB allows us to access the desktop of the BBB remotely. This is more of a novelty since our workflow should be set up to debug through Visual Studio / Xamarin Studio itself, and not require directly interacting with the BBB.
 
-**[This](http://inspire.logicsupply.com/p/vnc-connection.html) is a good guide for setting up VNC** on the BBB. UltraVNC Viewer has been tested and is known to work. Basically, run `sudo apt-get install x11vnc` to install the VNC server on the BBB, and each time you want to start the VNC server, run:
+Run `sudo apt-get install x11vnc` to install the VNC server on the BBB, and each time you want to start the VNC server, run:
 
 `x11vnc -bg -o %HOME/.x11vnc.log.%VNCDISPLAY -auth /var/run/lightdm/root/:0 -forever`
 
-You may want to make this a script and run it on startup, or just place it in an easily accessible directory (i.e. `~`) and run it when needed. The default port for VNC is **5900**, and this is the port a VNC viewer should connect to. (The IP is whatever the BBB was configured to; the default is **192.168.7.2** and the recommended is **192.168.1.2**. Do note: You *will* be able to connect to the BBB on (S)FTP by default. The IP addresses are the same as those listed above, the port is **22**, and the username:password is `debian:temppwd`.
+You may want to make this a script and run it on startup, or just place it in an easily accessible directory (i.e. `~`) and run it when needed. The default port for VNC is **5900**, and this is the port a VNC viewer (i.e. UltraVNC) should connect to. (The IP is whatever the BBB was configured to; the default is **192.168.7.2** and the recommended is **192.168.1.2**. Do note: You *will* be able to connect to the BBB through (S)FTP by default. The IP addresses are the same as those listed above, the port is **22**, and the username:password is `debian:temppwd`.
 
 ## Device Tree config
 
