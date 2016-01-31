@@ -51,8 +51,8 @@ In order to use GPIO on the BBB, there needs to be a device tree file set up on 
 
 ## Troubleshooting
 
-If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
++ If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
 
-Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
++ Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
 
-Running `sudo apt-get update` once the internet works is probably a good idea.
++ Running `sudo apt-get update` once the internet works is probably a good idea.
