@@ -47,13 +47,29 @@ You may want to make this a script and run it on startup, or just place it in an
 
 ## Device Tree config
 
-In order to use GPIO on the BBB, there needs to be a device tree file set up on the BeagleBone. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available to use later.
+In order to use GPIO on the BBB, you need to set up a *device tree* file. This is a file loaded on startup which defines what mode pins run in, as well as which ones are available for the system to use. Although [this](http://kilobaser.com/blog/2014-07-28-beaglebone-black-devicetreeoverlay-generator) is a wonderful website which will generate arbitrary device trees for the BBB, we will be using a "universal" device tree which exposes all of the pins on the BBB.
+
+The device tree we will be using is [this one](https://github.com/cdsteinkuehler/beaglebone-universal-io), which also comes with a handy `config-pin` utility. In order to use it, download and `make` it (this should produce a number of `.dtbo` files. These are compiled versions of the corresponding `.dts` files. Copy these into the `/lib/firmware/` directory. Next, go to `/sys/devices/bone_capemgr.*/` (usually `8` or `9` depending on the BBB), and `echo` the name of the desired `.dtbo` file to `slots`. In our case, we will use `echo cape-universaln > slots`.
+
+To get the device tree to load on startup, the `uEnv.txt` file needs to have a `capemgr.enable_partno=` line appended. To do this, execute the following list of commands, and after opening `uEnv.txt` add `capemgr.enable_partno=cape-universaln` to the end of the file (on the last line, *not* on a new line).
+
+    mkdir /mnt/boot
+    mount /dev/mmcblk0p1 /mnt/boot
+    nano /mnt/boot/uEnv.txt
+
+Just this alone, however, will cause an error with debian images. (See [here](http://elinux.org/Beagleboard:BeagleBoneBlack_Debian#Loading_custom_capes).) In order to fix this, there is a startup script which enables custom device trees. Open `/etc/default/capemgr`, and modify it to include `CAPE=cape-universaln`.
+
+---
 
 ## Troubleshooting
 
 + If on the Mac you can't see the BeagleBone when you plug it in via USB, you may have to add it manually in Network Preferences. To do that (may vary depending on model), go to Preferences > Network. Then, under the list on the left, click the +. Choose "Thunderbolt Bridge" as the Interface, and name it something sensible. Once you have the new service, set the "Configure IPv4" to "Manually", with IP address 192.168.7.1 and Subnet Mask 255.255.255.0. Click apply and pray to the deity of your choice.
 
-+ For some reason it seems like `sudo route add default gw 192.168.X.1 usb0` needs to be run every time the BBB is restarted, even thought the `/etc/network/interfaces` file has been modified.
++ For some reason it seems like `sudo route add default gw 192.168.X.1 usb0` needs to be run every time the BBB is restarted, even thought the `/etc/network/interfaces` file has been persistently modified.
+
++ On Windows, if you are connecting to the BBB not for the first time, you may need to change your IP from 192.168.1.1 to something else and back again to get DNS(?) to work.
+
++ There is no way to have time & date settings persist (a startup script to sync with a time server is necessary), because of this, websites with SSL certificates will all be marked as suspicious.
 
 + Debian distros do not come with `sudo` by default. You will have to `su root` and install `sudo`, but internet connectivity is needed for this.
 
