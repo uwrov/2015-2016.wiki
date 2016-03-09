@@ -20,4 +20,5 @@ Control
 - In4 - connect to Arduino
 
 Stepper motor library
+
 constructor: Stepper (stepsPerRevolution, In1Port, In2Port, In3Port, In4Port)
