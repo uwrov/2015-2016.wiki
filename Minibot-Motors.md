@@ -1,10 +1,10 @@
 L298N Drivers
 
 Each OUT pair connects to motor wire pair
-OUT1 - red
-OUT2 - green
-OUT3 - yellow
-OUT4 - blue
+- OUT1 - red
+- OUT2 - green
+- OUT3 - yellow
+- OUT4 - blue
 
 VCC - motor power
 GND - ground
